@@ -1,0 +1,265 @@
+{
+    "slug": "event-ops-tracker",
+    "name": "Event Ops Task & Supplier Tracker",
+    "version": "1.0.0",
+    "description": "Kanban-style pipeline for managing supplier communications across your event. Track tasks from first contact to confirmed — with staleness alerts when suppliers go quiet.",
+    "category": "operations",
+    "difficulty": "intermediate",
+    "requires_backend": true,
+    "data_space": "event-operations",
+    "is_published": true,
+    "author": "Visual Hive",
+    "source_repo": "https://github.com/Visual-Hive/eventhive-tool-ops-tracker",
+    "tool_file": "tool.html",
+    "thumbnail": "thumbnail.png",
+    "config_schema": {
+        "sections": [
+            {
+                "id": "branding",
+                "title": "Branding",
+                "description": "Customise to match your company or event brand.",
+                "fields": [
+                    {
+                        "id": "companyName",
+                        "type": "text",
+                        "label": "Company / Organisation Name",
+                        "placeholder": "e.g. Momentum Events",
+                        "required": true,
+                        "default": "My Event Company"
+                    },
+                    {
+                        "id": "primaryColor",
+                        "type": "color",
+                        "label": "Primary Brand Colour",
+                        "default": "#2563eb"
+                    },
+                    {
+                        "id": "logoUrl",
+                        "type": "url",
+                        "label": "Logo URL",
+                        "description": "Optional. Displayed in the header.",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "event_details",
+                "title": "Event Details",
+                "fields": [
+                    {
+                        "id": "eventName",
+                        "type": "text",
+                        "label": "Event Name",
+                        "placeholder": "e.g. TechSummit 2026",
+                        "required": true,
+                        "default": "Conference 2026"
+                    },
+                    {
+                        "id": "eventDate",
+                        "type": "text",
+                        "label": "Event Date",
+                        "placeholder": "YYYY-MM-DD",
+                        "description": "Used for the countdown timer in the header. Format: YYYY-MM-DD",
+                        "required": true,
+                        "default": "2026-06-15"
+                    },
+                    {
+                        "id": "venueName",
+                        "type": "text",
+                        "label": "Venue Name",
+                        "placeholder": "e.g. ExCeL London",
+                        "default": "Convention Centre"
+                    }
+                ]
+            },
+            {
+                "id": "pipeline",
+                "title": "Pipeline Settings",
+                "description": "Configure the pipeline stages and staleness thresholds.",
+                "fields": [
+                    {
+                        "id": "stages",
+                        "type": "json",
+                        "label": "Pipeline Stages",
+                        "description": "Define your pipeline stages. Each must have id, name, and color.",
+                        "default": [
+                            {
+                                "id": "draft",
+                                "name": "Draft",
+                                "color": "#94a3b8"
+                            },
+                            {
+                                "id": "sent",
+                                "name": "Sent",
+                                "color": "#3b82f6"
+                            },
+                            {
+                                "id": "awaiting_reply",
+                                "name": "Awaiting Reply",
+                                "color": "#f59e0b"
+                            },
+                            {
+                                "id": "replied",
+                                "name": "Replied",
+                                "color": "#8b5cf6"
+                            },
+                            {
+                                "id": "action_needed",
+                                "name": "Action Needed",
+                                "color": "#ef4444"
+                            },
+                            {
+                                "id": "confirmed",
+                                "name": "Confirmed",
+                                "color": "#22c55e"
+                            },
+                            {
+                                "id": "done",
+                                "name": "Done",
+                                "color": "#16a34a"
+                            },
+                            {
+                                "id": "blocked",
+                                "name": "Blocked",
+                                "color": "#dc2626"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "amberThresholdHours",
+                        "type": "number",
+                        "label": "Amber Alert Threshold (hours)",
+                        "description": "Hours before 'Awaiting Reply' tasks show an amber staleness warning.",
+                        "min": 1,
+                        "max": 168,
+                        "default": 48
+                    },
+                    {
+                        "id": "redThresholdHours",
+                        "type": "number",
+                        "label": "Red Alert Threshold (hours)",
+                        "description": "Hours before 'Awaiting Reply' tasks show a red urgent alert.",
+                        "min": 1,
+                        "max": 336,
+                        "default": 72
+                    }
+                ]
+            },
+            {
+                "id": "categories",
+                "title": "Supplier Categories",
+                "fields": [
+                    {
+                        "id": "supplierCategories",
+                        "type": "json",
+                        "label": "Category List",
+                        "description": "List of supplier category names for filtering and tagging.",
+                        "default": [
+                            "Catering",
+                            "AV / Sound",
+                            "Electrics",
+                            "Decoration",
+                            "Printing / Graphics",
+                            "Logistics / Transport",
+                            "Furniture / Stands",
+                            "Security",
+                            "Cleaning",
+                            "Other"
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "currency_settings",
+                "title": "Currency",
+                "fields": [
+                    {
+                        "id": "currency",
+                        "type": "select",
+                        "label": "Currency",
+                        "options": [
+                            {
+                                "label": "EUR (€)",
+                                "value": "EUR"
+                            },
+                            {
+                                "label": "GBP (£)",
+                                "value": "GBP"
+                            },
+                            {
+                                "label": "USD ($)",
+                                "value": "USD"
+                            }
+                        ],
+                        "default": "EUR"
+                    }
+                ]
+            }
+        ]
+    },
+    "default_config": {
+        "companyName": "My Event Company",
+        "primaryColor": "#2563eb",
+        "logoUrl": "",
+        "eventName": "Conference 2026",
+        "eventDate": "2026-06-15",
+        "venueName": "Convention Centre",
+        "stages": [
+            {
+                "id": "draft",
+                "name": "Draft",
+                "color": "#94a3b8"
+            },
+            {
+                "id": "sent",
+                "name": "Sent",
+                "color": "#3b82f6"
+            },
+            {
+                "id": "awaiting_reply",
+                "name": "Awaiting Reply",
+                "color": "#f59e0b"
+            },
+            {
+                "id": "replied",
+                "name": "Replied",
+                "color": "#8b5cf6"
+            },
+            {
+                "id": "action_needed",
+                "name": "Action Needed",
+                "color": "#ef4444"
+            },
+            {
+                "id": "confirmed",
+                "name": "Confirmed",
+                "color": "#22c55e"
+            },
+            {
+                "id": "done",
+                "name": "Done",
+                "color": "#16a34a"
+            },
+            {
+                "id": "blocked",
+                "name": "Blocked",
+                "color": "#dc2626"
+            }
+        ],
+        "amberThresholdHours": 48,
+        "redThresholdHours": 72,
+        "supplierCategories": [
+            "Catering",
+            "AV / Sound",
+            "Electrics",
+            "Decoration",
+            "Printing / Graphics",
+            "Logistics / Transport",
+            "Furniture / Stands",
+            "Security",
+            "Cleaning",
+            "Other"
+        ],
+        "currency": "EUR"
+    }
+}
